@@ -84,7 +84,10 @@ class ApiHubEau:
                             message="service momentanement indisponible")
                     rep.raise_for_status()
                     return await rep.json()
-            except (aiohttp.ClientError, asyncio.TimeoutError) as err:
+            # ValueError : un corps annonce JSON mais illisible (reponse
+            # tronquee). Sans elle, l'exception sortait telle quelle et le
+            # repli sur Vigicrues ne se declenchait pas.
+            except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as err:
                 derniere = err
                 if essai < ESSAIS - 1:
                     await asyncio.sleep(ATTENTE_INITIALE * (2 ** essai))
@@ -216,12 +219,20 @@ class ApiHubEau:
             return sorties
         self.par_vigicrues = False
         sorties: dict[str, list[tuple[datetime, float]]] = {}
+        illisibles = 0
         for o in reversed(lignes):
             v = o.get("resultat_obs")
             if v is None:
                 continue
-            sorties.setdefault(o.get("grandeur_hydro"), []).append(
-                (_en_datetime(o["date_obs"]), v / DIVISEUR))
+            try:
+                point = (_en_datetime(o["date_obs"]), float(v) / DIVISEUR)
+            except (ErreurHubEau, KeyError, TypeError, ValueError):
+                illisibles += 1     # une ligne abimee ne coute pas le cycle
+                continue
+            sorties.setdefault(o.get("grandeur_hydro"), []).append(point)
+        if illisibles:
+            _LOGGER.warning("%s : %d mesures illisibles ignorees", code,
+                            illisibles)
         return sorties
 
     async def _observations_vigicrues(
@@ -245,17 +256,18 @@ class ApiHubEau:
                     "FormatSortie": "simple",
                 })
                 points = rep["Serie"]["ObssHydro"]
-            except (ErreurHubEau, KeyError, TypeError) as err:
+                # Format inattendu (le service change de forme) : tout ou rien
+                # pour la grandeur, plutot qu'une exception brute.
+                lus = [(datetime.fromtimestamp(ms / 1000, tz=timezone.utc),
+                        float(v)) for ms, v in points if v is not None]
+            except (ErreurHubEau, KeyError, TypeError, ValueError) as err:
                 if grandeur == GRANDEUR_HAUTEUR:
                     raise ErreurHubEau(
                         f"{cause} ; repli Vigicrues : {err!r}") from err
                 continue    # station sans debit publie : la hauteur suffit
-            for ms, v in points:
-                if v is None:
-                    continue
-                d = datetime.fromtimestamp(ms / 1000, tz=timezone.utc)
+            for d, v in lus:
                 if d >= depuis:
-                    sorties.setdefault(grandeur, []).append((d, float(v)))
+                    sorties.setdefault(grandeur, []).append((d, v))
         _LOGGER.info("%s : Hub'Eau indisponible, mesures prises a Vigicrues "
                      "(%s)", code, cause)
         return sorties

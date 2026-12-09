@@ -44,3 +44,16 @@ jobs:
         run: python3 outils/verifier_carte.py
       - name: Syntaxe Python
         run: python3 -m compileall -q custom_components/hubeau
+
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Dependances
+        run: pip install pytest aiohttp
+      - name: Statistiques et client de l'API
+        run: python -m pytest -q tests

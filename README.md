@@ -206,6 +206,9 @@ Ensuite, les anomalies et les demandes passent par les [issues][issues]. Une
 anomalie utile donne le **code de la station**, visible dans les attributs de
 l'entité, la version de l'intégration et l'extrait de journal correspondant.
 
+Une contribution au code passe les tests, sans Home Assistant installé :
+`pip install pytest aiohttp`, puis `python -m pytest tests`.
+
 Le journal des versions est dans [CHANGELOG.md][changelog], sous licence
 [MIT][licence].
 

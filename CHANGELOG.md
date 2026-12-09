@@ -3,6 +3,25 @@
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le
 versionnement est [sémantique](https://semver.org/lang/fr/).
 
+## [0.6.3] - 2026-12-09
+
+### Corrigé
+
+- Une réponse de Hub'Eau annoncée en JSON mais tronquée levait une exception
+  brute : le repli sur Vigicrues ne se déclenchait pas et les entités
+  devenaient indisponibles. Elle compte désormais comme une panne ordinaire.
+- Une réponse de Vigicrues dans une forme inattendue faisait de même ; elle
+  vaut maintenant échec du repli, avec un message clair.
+- Une ligne de mesure abîmée (date ou valeur illisible) ne fait plus perdre le
+  cycle entier : elle est ignorée et comptée dans le journal.
+
+### Ajouté
+
+- Tests automatiques des statistiques et du client de l'API, face à un faux
+  service qui rejoue les pannes réellement rencontrées (503, page HTML de la
+  suspension du 2026-11-18, pagination, repli Vigicrues). Lancés par la
+  validation GitHub à chaque poussée.
+
 ## [0.6.2] - 2026-11-19
 
 ### Corrigé
