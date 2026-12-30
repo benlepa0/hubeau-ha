@@ -34,13 +34,13 @@ Loire. L'intégration télécharge donc la chronique journalière de la station,
 jusqu'à trente ans, et en tire les percentiles qui situent la mesure du moment :
 
 > **0,272 m**, régime *étiage*, rang **8 %**, dans le quart le plus bas de
-> 30,5 ans de mesures. Maximum connu : 4,40 m, le 6 octobre 2014.
+> 29,1 ans de mesures. Maximum connu : 4,40 m, le 6 octobre 2014.
 
 Les seuils sont donc **relatifs à chaque station**, jamais absolus.
 
 ## ✨ Fonctionnalités
 
-- **Régime et rang** calculés sur la chronique de la station, du percentile 0
+- **Régime et rang** calculés sur la chronique de la station, du percentile 1
   au percentile 100 : d'*étiage sévère* à *crue majeure*. Seules entrent dans
   la référence les valeurs que le producteur a validées.
 - **Détection des stations défaillantes.** Une station peut rester joignable
@@ -101,7 +101,7 @@ Une station suivie donne dix entités :
 | Hauteur d'eau | mètres, avec le rang et la lecture en attributs |
 | Débit | m³/s, idem |
 | Régime | d'*étiage sévère* à *crue majeure*, en percentiles de la station |
-| Rang sur la chronique | 0 à 100 % |
+| Rang sur la chronique | 1 à 100 % |
 | Tendance | cm/h, par régression sur la dernière heure mesurée |
 | Dernière mesure | horodatage de la dernière valeur publiée |
 | Âge de la mesure | minutes écoulées depuis |
@@ -170,7 +170,8 @@ une.
 
 - Hub'Eau ne conserve le **pas de temps fin qu'un mois glissant**. Au-delà,
   seules les valeurs journalières existent, d'où des références fondées sur la
-  hauteur *maximale* journalière et le débit *moyen* journalier.
+  hauteur maximale et la pointe de débit de chaque jour, ou sur le débit moyen
+  journalier si la station ne publie pas ses pointes.
 - Les références demandent au moins **trois ans** de chronique. Une station
   récente n'en aura pas ; ses mesures restent exposées, sans lecture.
 - **Une station dont rien n'est validé n'a pas de références.** Les valeurs
@@ -180,7 +181,7 @@ une.
   mesures en direct, sans lecture statistique. Le journal le dit alors
   explicitement.
 - Toutes les stations ne publient pas le débit, et certaines cessent de publier
-  sans le dire. Ce qui a été mesuré sur onze stations, et les trois défauts de
+  sans le dire. Ce qui a été mesuré sur onze stations, et les quatre défauts de
   diagnostic que la campagne a laissés ouverts : [docs/VERIFICATIONS.md][doc-verif].
 
 ## 📜 Données et attribution

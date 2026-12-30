@@ -1,7 +1,7 @@
 # Vérifications sur plusieurs stations
 
 Campagne du 2026-09-21, sur la version 0.2.1. Elle vaut surtout pour ce qu'elle
-a mis au jour : les lacunes de la source, et trois défauts du diagnostic qui
+a mis au jour : les lacunes de la source, et quatre défauts du diagnostic qui
 n'ont pas été corrigés depuis.
 
 ## Protocole

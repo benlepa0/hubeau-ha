@@ -12,7 +12,7 @@ publique, sans clé.
 
 ## 1. Les grandeurs journalières employées comme référence
 
-**Ce que fait l'intégration.** Les références de hauteur viennent de `HIXnJ`,
+**Ce que faisait l'intégration jusqu'à la 0.3.2.** Les références de hauteur venaient de `HIXnJ`,
 celles de débit de `QmnJ`.
 
 **La source.** La [documentation de l'API Hub'Eau
@@ -47,7 +47,7 @@ le débit moyen du même jour selon l'endroit de la distribution :
 
 Conséquence : une pointe située au percentile 99 des pointes est lue au
 percentile **99,64** dans la distribution des moyennes. Le rang de débit
-affiché est donc systématiquement surévalué en crue.
+affiché était donc systématiquement surévalué en crue.
 
 ## 2. « Crue au-delà du percentile 99, soit environ quatre jours par an »
 
@@ -114,16 +114,10 @@ sur les contrôles hydrauliques, et les jaugeages ».
 **Verdict : exact**, et c'est ce qui justifie de préférer la hauteur au débit
 pour la lecture d'ensemble.
 
-**Réserve de méthode.** Les chiffres d'incertitude qui circulent, de l'ordre
-de ±30 % sur la partie haute extrapolée, viennent d'un bilan Cemagref de 2005
-dont je n'ai pas pu ouvrir la source directement : le dépôt HAL et le wiki
-Wikhydro étaient inaccessibles au moment de la vérification. Aucun chiffre
-n'est donc avancé ici.
-
 ## 5. La qualification des données
 
-**Ce que fait l'intégration.** Elle demande `date_obs_elab` et
-`resultat_obs_elab`, rien d'autre, et retient toutes les valeurs.
+**Ce que faisait l'intégration jusqu'à la 0.3.2.** Elle demandait `date_obs_elab` et
+`resultat_obs_elab`, rien d'autre, et retenait toutes les valeurs.
 
 **La source.** `obs_elab` publie aussi `code_qualification`, nomenclature
 Sandre [508](https://www.sandre.eaufrance.fr/jeu-de-donnees/qualification-de-la-donnée-de-lobservation)
@@ -154,7 +148,7 @@ renseignent pas ces champs.
 | percentile 99,9 sans les douteuses | 48,839, soit −17,2 % | 2,567, soit +3,2 % |
 
 Deux enseignements. D'abord, le « maximum connu » de débit que l'intégration
-affiche pour cette station est une valeur que le producteur qualifie lui-même
+affichait pour cette station est une valeur que le producteur qualifie lui-même
 de douteuse, et elle vaut deux fois et demie le plus fort débit qualifié bon.
 Ensuite, l'affirmation « les fortes valeurs sont souvent douteuses » vaut pour
 le débit, où 15 % du dernier percentile est douteux, mais pas pour la hauteur

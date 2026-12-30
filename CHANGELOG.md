@@ -212,6 +212,12 @@ Première version, installée et vérifiée sur un serveur.
 Les versions antérieures à la 0.3.0 n'ont pas été publiées en release : le
 dépôt était encore privé.
 
+[0.6.3]: https://github.com/benlepa0/hubeau-ha/releases/tag/v0.6.3
+[0.6.2]: https://github.com/benlepa0/hubeau-ha/releases/tag/v0.6.2
+[0.6.1]: https://github.com/benlepa0/hubeau-ha/releases/tag/v0.6.1
+[0.6.0]: https://github.com/benlepa0/hubeau-ha/releases/tag/v0.6.0
+[0.5.2]: https://github.com/benlepa0/hubeau-ha/releases/tag/v0.5.2
+[0.5.1]: https://github.com/benlepa0/hubeau-ha/releases/tag/v0.5.1
 [0.5.0]: https://github.com/benlepa0/hubeau-ha/releases/tag/v0.5.0
 [0.4.0]: https://github.com/benlepa0/hubeau-ha/releases/tag/v0.4.0
 [0.3.2]: https://github.com/benlepa0/hubeau-ha/releases/tag/v0.3.2

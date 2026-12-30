@@ -8,9 +8,10 @@ comment tout défaire. L'installation est décrite dans le
 
 Dix entités : sept capteurs, trois binaires. Rang et régime arrivent quelques
 secondes après les mesures. Station muette : dernière valeur conservée,
-*Données obsolètes* à `on` après 2 h. Indisponible = API injoignable.
+*Données obsolètes* à `on` après 2 h. Indisponible = ni Hub'Eau ni Vigicrues ne
+répondent, et la dernière mesure a plus de 2 h.
 
-Trois signes que la lecture est correcte :
+Quatre signes que la lecture est correcte :
 
 - le **rang** est cohérent avec le régime annoncé : un régime *étiage* sous
   le percentile 25, une *crue* au-delà du 99 ;
@@ -37,7 +38,7 @@ Relevé après la version 0.4.0, donc sur des références écrémées des valeu
 non validées, et pour le débit sur les pointes journalières.
 
 Une station trop récente n'aura pas de références : ses mesures restent
-exposées, sans lecture. Juvignac, ouverte en 2022, est dans ce cas. Une station
+exposées, sans lecture. Juvignac, ouverte fin 2025, est dans ce cas. Une station
 dont le producteur ne valide pas les données non plus, et le journal le dit
 alors en toutes lettres : « chronique assez longue mais N valeurs écartées
 faute de statut ou de qualification suffisants ».
@@ -59,8 +60,9 @@ en avoir laissé en base ; leur nettoyage éventuel est une opération distincte
 ## Vérifier la carte réellement chargée
 
 La carte est servie par l'intégration à l'adresse
-`/hubeau/hubeau-card.js?v=<version du paquet>`. La console du navigateur
-affiche une ligne `HUBEAU-CARD <version>` à son chargement ; c'est le moyen le
+`/hubeau/hubeau-card.js?v=<empreinte du fichier>`. La console du navigateur
+affiche une ligne `HUBEAU-CARD <version>` à son chargement, au numéro propre à
+la carte ; c'est le moyen le
 plus sûr de savoir ce qui s'exécute, plutôt que ce que l'on croit avoir
 déployé.
 
@@ -75,7 +77,7 @@ fois par page. Supprimer la ressource et le fichier.
 ```bash
 # depuis la configuration de Home Assistant
 rm -rf custom_components/hubeau
-rm -f .storage/hubeau.*.statistiques
+rm -f .storage/hubeau.*.statistiques .storage/hubeau.*.mesures
 ```
 
 Puis supprimer l'entrée dans **Paramètres → Appareils et services**. Par HACS,
